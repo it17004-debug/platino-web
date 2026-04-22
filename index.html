@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Platino Accesorios</title>
+
+<style>
+:root{
+--card:#1a1d23;
+--accent:#ff2a2a;
+--text:#e8ecf1;
+--muted:#9aa4b2;
+}
+
+*{box-sizing:border-box;margin:0;padding:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif}
+
+body{
+background:
+radial-gradient(circle at 20% 30%, rgba(255,0,0,.15), transparent 40%),
+radial-gradient(circle at 80% 70%, rgba(255,0,0,.12), transparent 40%),
+linear-gradient(160deg,#000,#111,#1a1a1a,#0f1115);
+color:var(--text);
+line-height:1.4;
+}
+
+.container{max-width:600px;margin:auto;padding:16px}
+
+header{text-align:center;padding:28px 10px}
+
+.logo{
+width:110px;
+display:block;
+margin:auto;
+border-radius:18px;
+box-shadow:0 0 25px rgba(255,0,0,.5);
+animation:logoIntro 1.3s ease forwards;
+opacity:0;
+transform:scale(.7);
+}
+@keyframes logoIntro{to{opacity:1;transform:scale(1);}}
+
+.logo-wrapper{position:relative;display:inline-block;overflow:hidden;}
+.logo-wrapper::after{
+content:"";
+position:absolute;
+top:0;
+left:-75%;
+width:50%;
+height:100%;
+background:linear-gradient(120deg,transparent,rgba(255,255,255,.4),transparent);
+transform:skewX(-25deg);
+animation:shine 3s infinite;
+}
+@keyframes shine{100%{left:125%;}}
+
+h1{margin-top:16px;font-size:1.8rem;font-weight:600}
+.subtitle{color:var(--muted);margin-top:4px;font-size:.95rem}
+
+.socials{
+display:flex;
+gap:10px;
+justify-content:center;
+margin-top:16px;
+flex-wrap:wrap
+}
+
+.btn{
+padding:10px 16px;
+border-radius:12px;
+background:linear-gradient(145deg,#ff2a2a,#b30000);
+color:white;
+text-decoration:none;
+font-size:.9rem;
+transition:.25s;
+box-shadow:0 4px 15px rgba(255,0,0,.35);
+display:flex;
+align-items:center;
+gap:6px;
+}
+.btn:hover{transform:translateY(-2px) scale(1.05);box-shadow:0 6px 20px rgba(255,0,0,.6)}
+
+.section-title{margin:30px 0 14px;font-size:1.3rem;font-weight:600;text-align:center}
+
+.card{
+background:var(--card);
+border-radius:18px;
+padding:14px;
+margin-bottom:16px;
+box-shadow:0 4px 18px rgba(0,0,0,.4);
+border:1px solid rgba(255,0,0,.15);
+opacity:0;
+transform:translateY(40px);
+transition:.9s cubic-bezier(.2,.8,.2,1);
+}
+.card.active{opacity:1;transform:translateY(0)}
+.card.highlight{border:1px solid #ff2a2a;box-shadow:0 0 20px rgba(255,0,0,.6)}
+
+.card img{width:100%;border-radius:12px;height:140px;object-fit:cover;}
+
+.location-name{font-weight:600;margin-top:10px;font-size:1.1rem}
+.address{font-size:.9rem;color:var(--muted);margin:6px 0 12px}
+
+.actions{display:flex;flex-wrap:wrap;gap:8px}
+.actions a{
+flex:1;
+text-align:center;
+background:#20242c;
+color:white;
+padding:10px;
+border-radius:10px;
+text-decoration:none;
+font-size:.85rem;
+transition:.25s;
+border:1px solid rgba(255,0,0,.2);
+}
+.actions a:hover{
+background:#2c313b;
+transform:scale(1.05);
+border-color:#ff2a2a;
+}
+
+footer{text-align:center;margin:30px 0 10px;color:#6b7380;font-size:.85rem}
+
+/* BOTON FLOTANTE */
+.floating{
+position:fixed;
+bottom:18px;
+right:18px;
+background:#ff2a2a;
+color:white;
+padding:14px 16px;
+border-radius:50px;
+font-size:.9rem;
+box-shadow:0 0 20px rgba(255,0,0,.7);
+cursor:pointer;
+z-index:999;
+transition:.3s;
+}
+.floating:hover{transform:scale(1.1)}
+</style>
+</head>
+
+<body>
+<div class="container">
+
+<header>
+<div class="logo-wrapper">
+<img src="images/logo.jpeg" class="logo">
+</div>
+<h1>Platino Accesorios</h1>
+<div class="subtitle">LED Lights & Accessories</div>
+
+<div class="socials">
+
+<a class="btn" href="https://www.facebook.com/platinosv" target="_blank">
+<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="white" viewBox="0 0 24 24"><path d="M22 12a10 10 0 1 0-11.5 9.9v-7h-2.3V12h2.3V9.8c0-2.3 1.4-3.6 3.5-3.6 1 0 2 .2 2 .2v2.2h-1.2c-1.2 0-1.6.8-1.6 1.6V12h2.7l-.4 2.9h-2.3v7A10 10 0 0 0 22 12"/></svg>
+Facebook</a>
+
+<a class="btn" href="https://www.instagram.com/platino_sv" target="_blank">
+<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="white" viewBox="0 0 24 24"><path d="M7 2C4.2 2 2 4.2 2 7v10c0 2.8 2.2 5 5 5h10c2.8 0 5-2.2 5-5V7c0-2.8-2.2-5-5-5H7zm5 5.3A4.7 4.7 0 1 1 7.3 12 4.7 4.7 0 0 1 12 7.3zm0 7.7A3 3 0 1 0 9 12a3 3 0 0 0 3 3zm4.8-8.5a1.1 1.1 0 1 1-1.1-1.1 1.1 1.1 0 0 1 1.1 1.1z"/></svg>
+Instagram</a>
+
+<a class="btn" href="https://www.tiktok.com/@platino.sv" target="_blank">
+<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="white" viewBox="0 0 24 24"><path d="M16.5 3c.3 1.6 1.5 2.8 3.1 3v2.3c-1.4 0-2.8-.5-3.9-1.4v6.3a5.3 5.3 0 1 1-5.3-5.3c.3 0 .7 0 1 .1v2.7a2.7 2.7 0 1 0 2.7 2.7V3h2.4z"/></svg>
+TikTok</a>
+
+</div>
+</header>
+
+<div class="section-title">Sucursales</div>
+
+<div class="card" data-lat="13.704" data-lng="-89.207"><img src="images/beethoven.jpeg"><div class="location-name">Beethoven</div><div class="address">Centro Comercial La Fuente<br>(Frente a fuentes Beethoven)</div><div class="actions"><a class="maplink" href="https://goo.gl/maps/UZuBhNwVHTHjMrDr8" target="_blank">📍 Maps</a><a href="https://wa.me/50378556166">💬 WhatsApp</a><a href="tel:22701280">📞 Call</a></div></div>
+
+<div class="card" data-lat="13.676" data-lng="-89.279"><img src="images/santa-tecla.jpeg"><div class="location-name">Santa Tecla</div><div class="address">Centro Comercial Novocentro</div><div class="actions"><a class="maplink" href="https://maps.app.goo.gl/QKwMMCSocPciYHgk8" target="_blank">📍 Maps</a><a href="https://wa.me/50370057898">💬 WhatsApp</a><a href="tel:22287432">📞 Call</a></div></div>
+
+<div class="card" data-lat="13.806" data-lng="-89.183"><img src="images/apopa.jpeg"><div class="location-name">Apopa</div><div class="address">Centro Comercial Periplaza Apopa</div><div class="actions"><a class="maplink" href="https://maps.app.goo.gl/DYNtBiDrVyGQ1fbz7" target="_blank">📍 Maps</a><a href="https://wa.me/50360621564">💬 WhatsApp</a><a href="tel:22033073">📞 Call</a></div></div>
+
+<div class="card" data-lat="13.994" data-lng="-89.559"><img src="images/santa-ana.jpeg"><div class="location-name">Santa Ana</div><div class="address">Plaza París</div><div class="actions"><a class="maplink" href="https://maps.app.goo.gl/71TJQuWb531vSrfj8" target="_blank">📍 Maps</a><a href="https://wa.me/50376226721">💬 WhatsApp</a><a href="tel:24441902">📞 Call</a></div></div>
+
+<div class="card" data-lat="13.488" data-lng="-89.322"><img src="images/la-libertad.jpeg"><div class="location-name">La Libertad</div><div class="address">Texaco San Blas Gas Station</div><div class="actions"><a class="maplink" href="https://maps.app.goo.gl/J1rZNes1MSjtGW6G9" target="_blank">📍 Maps</a><a href="https://wa.me/50368320870">💬 WhatsApp</a><a href="tel:23765292">📞 Call</a></div></div>
+
+<div class="card" data-lat="13.701" data-lng="-89.139"><img src="images/soyapango.jpeg"><div class="location-name">Soyapango</div><div class="address">Centro Comercial San Miguel</div><div class="actions"><a class="maplink" href="https://maps.app.goo.gl/XgG7zsDxrdC1kyNh6" target="_blank">📍 Maps</a><a href="https://wa.me/50379642546">💬 WhatsApp</a><a href="tel:25627128">📞 Call</a></div></div>
+
+<footer>Platino Accesorios – El Salvador</footer>
+</div>
+
+<div class="floating" onclick="findNearest()">📍 Más cercana</div>
+
+<script>
+const cards=document.querySelectorAll(".card");
+
+/* animacion scroll */
+function reveal(){
+let h=window.innerHeight;
+cards.forEach(card=>{
+let top=card.getBoundingClientRect().top;
+if(top<h-80){card.classList.add("active");}
+});
+}
+window.addEventListener("scroll",reveal);
+reveal();
+
+/* detectar visible */
+window.addEventListener("scroll",()=>{
+cards.forEach(c=>c.classList.remove("highlight"));
+let center=window.innerHeight/2;
+cards.forEach(card=>{
+let rect=card.getBoundingClientRect();
+if(rect.top<center && rect.bottom>center){
+card.classList.add("highlight");
+}
+});
+});
+
+/* gps sucursal cercana */
+function findNearest(){
+if(!navigator.geolocation){
+alert("GPS no disponible");
+return;
+}
+navigator.geolocation.getCurrentPosition(pos=>{
+let userLat=pos.coords.latitude;
+let userLng=pos.coords.longitude;
+
+let closest=null;
+let min=999999;
+
+cards.forEach(card=>{
+let lat=card.dataset.lat;
+let lng=card.dataset.lng;
+let d=Math.sqrt((lat-userLat)**2+(lng-userLng)**2);
+if(d<min){min=d;closest=card;}
+});
+
+window.scrollTo({
+top:closest.offsetTop-20,
+behavior:"smooth"
+});
+closest.classList.add("highlight");
+});
+}
+function updateOpenStatus(){
+
+const now = new Date();
+const day = now.getDay();
+const hour = now.getHours();
+const minutes = now.getMinutes();
+const currentTime = hour + minutes/60;
+
+cards.forEach(card=>{
+
+let sucursal = card.querySelector(".location-name").textContent.trim();
+
+let status = card.querySelector(".status-badge");
+
+if(!status){
+status = document.createElement("div");
+status.className = "status-badge";
+status.style.fontSize="0.85rem";
+status.style.fontWeight="600";
+status.style.marginTop="6px";
+card.querySelector('.address').appendChild(status);
+}
+
+let abierto = false;
+
+/* BEETHOVEN */
+if(sucursal === "Beethoven"){
+if(day>=1 && day<=5){
+abierto = currentTime>=8.5 && currentTime<17;
+}
+else if(day===6){
+abierto = currentTime>=8.5 && currentTime<16;
+}
+else if(day===0){
+abierto = currentTime>=9 && currentTime<13;
+}
+}
+
+/* SANTA TECLA, APOPA, SANTA ANA, SOYAPANGO */
+if(sucursal === "Santa Tecla" || 
+   sucursal === "Apopa" || 
+   sucursal === "Santa Ana" || 
+   sucursal === "Soyapango"){
+
+if(day>=1 && day<=5){
+abierto = currentTime>=8.5 && currentTime<17;
+}
+else if(day===6){
+abierto = currentTime>=8.5 && currentTime<16;
+}
+else if(day===0){
+abierto = false;
+}
+}
+
+/* LA LIBERTAD */
+if(sucursal === "La Libertad"){
+
+if(day===1){
+abierto = false;
+}
+else if(day>=2 && day<=6){
+abierto = currentTime>=8.5 && currentTime<17;
+}
+else if(day===0){
+abierto = currentTime>=8.5 && currentTime<16;
+}
+}
+
+if(abierto){
+status.textContent = "🟢 Abierto ahora";
+status.style.color = "#2ea84f";
+}
+else{
+status.textContent = "🔴 Cerrado ahora";
+status.style.color = "#ff3c3c";
+}
+
+});
+
+}
+
+updateOpenStatus();
+setInterval(updateOpenStatus, 60000);
+</script>
+
+</body>
+</html>
