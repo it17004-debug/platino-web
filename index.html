@@ -302,14 +302,16 @@ abierto = false;
 /* LA LIBERTAD */
 if(sucursal === "La Libertad"){
 
-if(day>=1 && day<=5){
-    abierto = currentTime>=8.5 && currentTime<17;
-}
-else if(day===6){
-    abierto = currentTime>=8.5 && currentTime<16;
-}
-else if(day===0){
-    abierto = false;
+    if(day>=1 && day<=5){
+        abierto = currentTime>=8.5 && currentTime<17;
+    }
+    else if(day===6){
+        abierto = currentTime>=8.5 && currentTime<16;
+    }
+    else if(day===0){
+        abierto = false;
+    }
+
 }
 
 if(abierto){
